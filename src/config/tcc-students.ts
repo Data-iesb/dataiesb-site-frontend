@@ -157,6 +157,7 @@ export const tccStudents: readonly TccStudent[] = [
   {
     id: 'vinicius-de-paula-r-carvalho',
     name: 'Vinicius de Paula R Carvalho',
+    photoUrl: '/img/tcc/vinicius-de-paula-r-carvalho.webp',
     provisionalTitle: 'Uma abordagem híbrida de mineração de texto e aprendizado não supervisionado como ferramenta de growth para assessorias políticas: análise de engajamento no Instagram dos governadores brasileiros',
     linkedin: 'https://www.linkedin.com/in/vinicius-de-paula-r-carvalho-153054176/',
     lattes: 'https://busca-cv-lattes.cnpq.br/curriculo/5933583404902971',

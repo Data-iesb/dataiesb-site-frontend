@@ -21,7 +21,7 @@ describe('tccStudents', () => {
       return [createHash('sha256').update(photo).digest('hex')]
     })
 
-    expect(hashes).toHaveLength(14)
+    expect(hashes).toHaveLength(15)
     expect(new Set(hashes).size).toBe(hashes.length)
   })
 
@@ -63,6 +63,7 @@ describe('tccStudents', () => {
     })
     expect(byId.get('vinicius-de-paula-r-carvalho')).toMatchObject({
       name: 'Vinicius de Paula R Carvalho',
+      photoUrl: '/img/tcc/vinicius-de-paula-r-carvalho.webp',
       github: 'https://github.com/Vini0606',
       appUrl: 'https://tecnicas-de-ciencia-de-dados-em-dados-do-instagram-qqlz9knev4u.streamlit.app/',
     })
@@ -91,7 +92,6 @@ describe('tccStudents', () => {
     const withoutPhoto = [
       'eduardo-goncalves-barbosa',
       'cesar-eustaquio-da-fonseca-filho',
-      'vinicius-de-paula-r-carvalho',
     ]
     for (const id of withoutPhoto) {
       expect(byId.get(id)).not.toHaveProperty('photoUrl')
