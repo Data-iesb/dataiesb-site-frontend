@@ -7,8 +7,8 @@ import { describe, expect, it } from 'vitest'
 import { tccStudents } from './tcc-students'
 
 describe('tccStudents', () => {
-  it('registers all 16 TCC 2026.2 students with unique ids', () => {
-    expect(tccStudents).toHaveLength(16)
+  it('registers all 17 TCC 2026.2 students with unique ids', () => {
+    expect(tccStudents).toHaveLength(17)
     expect(new Set(tccStudents.map((student) => student.id)).size).toBe(tccStudents.length)
   })
 
@@ -21,7 +21,7 @@ describe('tccStudents', () => {
       return [createHash('sha256').update(photo).digest('hex')]
     })
 
-    expect(hashes).toHaveLength(12)
+    expect(hashes).toHaveLength(14)
     expect(new Set(hashes).size).toBe(hashes.length)
   })
 
@@ -44,26 +44,43 @@ describe('tccStudents', () => {
     expect(byId.get('cesar-eustaquio-da-fonseca-filho')).toMatchObject({
       name: 'Cesar Eustaquio da Fonseca Filho',
       github: 'https://github.com/CesarFonseca13',
+      appUrl: 'https://breath-dr.vercel.app/',
     })
     expect(byId.get('marley-abe-silva')).toMatchObject({
       name: 'Marley Abe Silva',
       photoUrl: '/img/tcc/marley-abe-silva.webp',
       appUrl: 'https://observatorio.163-176-169-135.sslip.io/',
     })
+    expect(byId.get('carlos-henrique-de-brito-teles')).toMatchObject({
+      name: 'Carlos Henrique de Brito Teles',
+      photoUrl: '/img/tcc/carlos-henrique-de-brito-teles.webp',
+      appUrl: 'https://tcccarlos.dataiesb.com/',
+    })
     expect(byId.get('matheus-lima-ribeiro')).toMatchObject({
       name: 'Matheus Lima Ribeiro',
+      photoUrl: '/img/tcc/matheus-lima-ribeiro.webp',
       appUrl: 'https://tcc-cs2-triagem-1.onrender.com/',
+    })
+    expect(byId.get('vinicius-de-paula-r-carvalho')).toMatchObject({
+      name: 'Vinicius de Paula R Carvalho',
+      github: 'https://github.com/Vini0606',
+      appUrl: 'https://tecnicas-de-ciencia-de-dados-em-dados-do-instagram-qqlz9knev4u.streamlit.app/',
     })
 
     const expectedApps: Record<string, string> = {
       'gabriel-cesar-de-franca-pereira': 'https://app.dataiesb.com/atlas-enade/site/',
+      'caio-rosendo-jacome': 'https://caiorj2004.github.io/pdad_tipologia_cluster/',
+      'leonardo-borges-silva-braga': 'https://datalock-studio.tech/',
       'piettro-pecidor-nakashoji': 'https://diabetes-tcc.vercel.app/',
       'william-wallace-ribeiro-matos': 'https://tccwilliam.dataiesb.com/',
       'maycon-moriy-abe-machado': 'https://76-13-167-21.sslip.io/',
+      'pedro-martins-rodrigues': 'https://app.dataiesb.com/noticia-fake',
       'carlos-henrique-de-brito-teles': 'https://tcccarlos.dataiesb.com/',
+      'cesar-eustaquio-da-fonseca-filho': 'https://breath-dr.vercel.app/',
       'marley-abe-silva': 'https://observatorio.163-176-169-135.sslip.io/',
       'matheus-lima-ribeiro': 'https://tcc-cs2-triagem-1.onrender.com/',
       'joel-carolino-farias': 'https://tccjoel.dataiesb.com/',
+      'vinicius-de-paula-r-carvalho': 'https://tecnicas-de-ciencia-de-dados-em-dados-do-instagram-qqlz9knev4u.streamlit.app/',
     }
     for (const [id, appUrl] of Object.entries(expectedApps)) {
       expect(byId.get(id)?.appUrl).toBe(appUrl)
@@ -73,9 +90,8 @@ describe('tccStudents', () => {
 
     const withoutPhoto = [
       'eduardo-goncalves-barbosa',
-      'carlos-henrique-de-brito-teles',
       'cesar-eustaquio-da-fonseca-filho',
-      'matheus-lima-ribeiro',
+      'vinicius-de-paula-r-carvalho',
     ]
     for (const id of withoutPhoto) {
       expect(byId.get(id)).not.toHaveProperty('photoUrl')

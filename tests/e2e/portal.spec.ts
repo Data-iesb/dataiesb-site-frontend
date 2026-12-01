@@ -525,16 +525,22 @@ test('tcc page lists registered students, verified photos, and application links
   await page.goto('/trabalhos-academicos/tcc/')
 
   const cards = page.locator('.tcc-student-card')
-  await expect(cards).toHaveCount(16)
+  await expect(cards).toHaveCount(17)
   await expect(cards.filter({ hasText: 'Marley Abe Silva' })).toBeVisible()
   await expect(cards.filter({ hasText: 'Cesar Eustaquio da Fonseca Filho' })).toBeVisible()
   await expect(cards.filter({ hasText: 'Matheus Lima Ribeiro' })).toBeVisible()
+  await expect(cards.filter({ hasText: 'Vinicius de Paula R Carvalho' })).toBeVisible()
 
   const expectedAppLinks = [
     'https://tccwilliam.dataiesb.com/',
     'https://tcccarlos.dataiesb.com/',
     'https://tccjoel.dataiesb.com/',
     'https://observatorio.163-176-169-135.sslip.io/',
+    'https://app.dataiesb.com/noticia-fake',
+    'https://breath-dr.vercel.app/',
+    'https://caiorj2004.github.io/pdad_tipologia_cluster/',
+    'https://datalock-studio.tech/',
+    'https://tecnicas-de-ciencia-de-dados-em-dados-do-instagram-qqlz9knev4u.streamlit.app/',
   ]
   for (const href of expectedAppLinks) {
     await expect(page.locator(`.tcc-student-links a[href="${href}"]`)).toHaveText(/Aplicação/)
@@ -542,7 +548,7 @@ test('tcc page lists registered students, verified photos, and application links
 
   const photos = page.locator('.tcc-student-photo')
   const photoCount = await photos.count()
-  expect(photoCount).toBe(12)
+  expect(photoCount).toBe(14)
   for (let i = 0; i < photoCount; i++) {
     await expect(photos.nth(i)).toBeVisible()
     const loaded = await photos.nth(i).evaluate((img: HTMLImageElement) => img.complete && img.naturalWidth > 0)

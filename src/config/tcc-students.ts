@@ -37,6 +37,7 @@ export const tccStudents: readonly TccStudent[] = [
     linkedin: 'http://www.linkedin.com/in/caio-rosendo-j%C3%A1come-69037a295',
     lattes: 'http://lattes.cnpq.br/7522283393263788',
     github: 'https://github.com/caiorj2004',
+    appUrl: 'https://caiorj2004.github.io/pdad_tipologia_cluster/',
     provisionalTitle: 'Tipologia dos Territórios Rurais do Distrito Federal: Uma Análise de Clustering Socioespacial com a PDAD Rural 2022',
   },
   {
@@ -68,6 +69,7 @@ export const tccStudents: readonly TccStudent[] = [
     photoUrl: '/img/tcc/foto_Leonardo_Borges.jpg',
     linkedin: 'https://www.linkedin.com/in/leonardo-braga-1',
     github: 'https://github.com/Leo-bsb',
+    appUrl: 'https://datalock-studio.tech/',
     provisionalTitle: 'datalock: Uma biblioteca e interface no-code para anonimização de dados pessoais conforme a LGPD.',
   },
   {
@@ -106,10 +108,12 @@ export const tccStudents: readonly TccStudent[] = [
     linkedin: 'https://www.linkedin.com/in/pedro-martins-rodrigues-15176a326/?isSelfProfile=true',
     lattes: 'https://wwws.cnpq.br/cvlattesweb/PKG_MENU.menu?f_cod=08ED9A3BB4C4E29E63B39E2A0A267D70',
     github: 'https://github.com/Pedro-M-R',
+    appUrl: 'https://app.dataiesb.com/noticia-fake',
   },
   {
     id: 'carlos-henrique-de-brito-teles',
     name: 'Carlos Henrique de Brito Teles',
+    photoUrl: '/img/tcc/carlos-henrique-de-brito-teles.webp',
     provisionalTitle: 'Classificação de imagens médicas com o framework MONAI',
     linkedin: 'https://www.linkedin.com/in/carlos-henrique-de-brito-teles-23208228a/',
     github: 'https://github.com/carloshenrique0309',
@@ -120,6 +124,7 @@ export const tccStudents: readonly TccStudent[] = [
     name: 'Cesar Eustaquio da Fonseca Filho',
     provisionalTitle: 'Classificação Multirrótulo de Patologias em Radiografias de Tórax com Redes Neurais Convolucionais: Qualidade de Dados, Robustez, Calibração e Validação Externa',
     github: 'https://github.com/CesarFonseca13',
+    appUrl: 'https://breath-dr.vercel.app/',
   },
   {
     id: 'marley-abe-silva',
@@ -133,6 +138,7 @@ export const tccStudents: readonly TccStudent[] = [
   {
     id: 'matheus-lima-ribeiro',
     name: 'Matheus Lima Ribeiro',
+    photoUrl: '/img/tcc/matheus-lima-ribeiro.webp',
     provisionalTitle: 'Detecção de padrões anômalos como possíveis sinais de manipulação em itens de CS2 no Steam Community Market',
     linkedin: 'https://www.linkedin.com/in/matheuslimaribeiro/',
     github: 'https://github.com/neolime-dev',
@@ -147,5 +153,14 @@ export const tccStudents: readonly TccStudent[] = [
     lattes: 'http://lattes.cnpq.br/3218791434540061',
     github: 'https://github.com/JoelFarias',
     appUrl: 'https://tccjoel.dataiesb.com/',
+  },
+  {
+    id: 'vinicius-de-paula-r-carvalho',
+    name: 'Vinicius de Paula R Carvalho',
+    provisionalTitle: 'Uma abordagem híbrida de mineração de texto e aprendizado não supervisionado como ferramenta de growth para assessorias políticas: análise de engajamento no Instagram dos governadores brasileiros',
+    linkedin: 'https://www.linkedin.com/in/vinicius-de-paula-r-carvalho-153054176/',
+    lattes: 'https://busca-cv-lattes.cnpq.br/curriculo/5933583404902971',
+    github: 'https://github.com/Vini0606',
+    appUrl: 'https://tecnicas-de-ciencia-de-dados-em-dados-do-instagram-qqlz9knev4u.streamlit.app/',
   },
 ]
