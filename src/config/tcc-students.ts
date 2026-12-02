@@ -122,7 +122,10 @@ export const tccStudents: readonly TccStudent[] = [
   {
     id: 'cesar-eustaquio-da-fonseca-filho',
     name: 'Cesar Eustaquio da Fonseca Filho',
+    photoUrl: '/img/tcc/cesar-eustaquio-da-fonseca-filho.webp',
     provisionalTitle: 'Classificação Multirrótulo de Patologias em Radiografias de Tórax com Redes Neurais Convolucionais: Qualidade de Dados, Robustez, Calibração e Validação Externa',
+    linkedin: 'https://www.linkedin.com/in/cesar-fonseca-983557397',
+    lattes: 'https://lattes.cnpq.br/7362648954480118',
     github: 'https://github.com/CesarFonseca13',
     appUrl: 'https://breath-dr.vercel.app/',
   },

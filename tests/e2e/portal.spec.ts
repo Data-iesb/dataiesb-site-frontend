@@ -548,7 +548,7 @@ test('tcc page lists registered students, verified photos, and application links
 
   const photos = page.locator('.tcc-student-photo')
   const photoCount = await photos.count()
-  expect(photoCount).toBe(15)
+  expect(photoCount).toBe(16)
   for (let i = 0; i < photoCount; i++) {
     await expect(photos.nth(i)).toBeVisible()
     const loaded = await photos.nth(i).evaluate((img: HTMLImageElement) => img.complete && img.naturalWidth > 0)

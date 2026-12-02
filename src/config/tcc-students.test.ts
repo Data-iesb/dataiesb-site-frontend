@@ -21,7 +21,7 @@ describe('tccStudents', () => {
       return [createHash('sha256').update(photo).digest('hex')]
     })
 
-    expect(hashes).toHaveLength(15)
+    expect(hashes).toHaveLength(16)
     expect(new Set(hashes).size).toBe(hashes.length)
   })
 
@@ -43,6 +43,9 @@ describe('tccStudents', () => {
 
     expect(byId.get('cesar-eustaquio-da-fonseca-filho')).toMatchObject({
       name: 'Cesar Eustaquio da Fonseca Filho',
+      photoUrl: '/img/tcc/cesar-eustaquio-da-fonseca-filho.webp',
+      linkedin: 'https://www.linkedin.com/in/cesar-fonseca-983557397',
+      lattes: 'https://lattes.cnpq.br/7362648954480118',
       github: 'https://github.com/CesarFonseca13',
       appUrl: 'https://breath-dr.vercel.app/',
     })
@@ -91,7 +94,6 @@ describe('tccStudents', () => {
 
     const withoutPhoto = [
       'eduardo-goncalves-barbosa',
-      'cesar-eustaquio-da-fonseca-filho',
     ]
     for (const id of withoutPhoto) {
       expect(byId.get(id)).not.toHaveProperty('photoUrl')
