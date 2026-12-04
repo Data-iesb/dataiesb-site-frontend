@@ -540,6 +540,7 @@ test('tcc page lists registered students, verified photos, and application links
     'https://breath-dr.vercel.app/',
     'https://caiorj2004.github.io/pdad_tipologia_cluster/',
     'https://datalock-studio.tech/',
+    'https://enzordta.github.io/AstroML/',
     'https://tecnicas-de-ciencia-de-dados-em-dados-do-instagram-qqlz9knev4u.streamlit.app/',
   ]
   for (const href of expectedAppLinks) {

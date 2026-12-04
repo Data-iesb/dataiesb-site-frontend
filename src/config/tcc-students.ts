@@ -61,6 +61,7 @@ export const tccStudents: readonly TccStudent[] = [
     photoUrl: '/img/tcc/foto%20enzo.jpg',
     linkedin: 'https://www.linkedin.com/in/enzo-rodrigues-879649265',
     github: 'https://github.com/3nzo4ndrad3',
+    appUrl: 'https://enzordta.github.io/AstroML/',
     provisionalTitle: 'Relação massa-raio de exoplanetas nas duas direções de predição: qualidade dos dados, modelos estatísticos e o limite da previsão.',
   },
   {

@@ -74,6 +74,7 @@ describe('tccStudents', () => {
     const expectedApps: Record<string, string> = {
       'gabriel-cesar-de-franca-pereira': 'https://app.dataiesb.com/atlas-enade/site/',
       'caio-rosendo-jacome': 'https://caiorj2004.github.io/pdad_tipologia_cluster/',
+      'enzo-rodrigues-teixeira-de-andrade': 'https://enzordta.github.io/AstroML/',
       'leonardo-borges-silva-braga': 'https://datalock-studio.tech/',
       'piettro-pecidor-nakashoji': 'https://diabetes-tcc.vercel.app/',
       'william-wallace-ribeiro-matos': 'https://tccwilliam.dataiesb.com/',
