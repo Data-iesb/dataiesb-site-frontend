@@ -26,6 +26,9 @@ jobs:
       - run: npm run lint
       - run: npm test
       - run: npm run build
+        env:
+          NEXT_PUBLIC_AURYA_WS_URL: wss://api.dataiesb.com/aurya-stg
+          NEXT_PUBLIC_AURYA_API_URL: https://api.dataiesb.com/aurya-stg
       - run: npx playwright install --with-deps chromium
       - run: npm run test:e2e
       - uses: aws-actions/configure-aws-credentials@v4
