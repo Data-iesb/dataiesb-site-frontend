@@ -10,6 +10,7 @@ describe('assistants', () => {
       'aurya-iesb',
       'athena-professores',
       'athena-alunos',
+      'athena-viajante',
     ])
     expect(assistants[0]).toMatchObject({
       title: 'Athena SUS Autorizações de Internações Hospitalares (AIH)',
@@ -42,6 +43,11 @@ describe('assistants', () => {
       agent: 'educacional',
       mode: 'aluno',
     })
+    expect(assistants[5]).toMatchObject({
+      title: 'Athena Saúde do Viajante',
+      eyebrow: 'Saúde do Viajante',
+      agent: 'viajante',
+    })
     expect(assistants[3].welcome).toContain('Athena Professores')
     expect(assistants[4].welcome).toContain('Athena Alunos')
     expect(assistants[3].materials?.map((material) => material.href)).toEqual([
@@ -61,6 +67,7 @@ describe('assistants', () => {
     expect(getAssistantById('aurya-iesb')?.title).toBe('Athena IESB')
     expect(getAssistantById('athena-professores')?.title).toBe('Athena Professores')
     expect(getAssistantById('athena-alunos')?.title).toBe('Athena Alunos')
+    expect(getAssistantById('athena-viajante')?.title).toBe('Athena Saúde do Viajante')
     expect(getAssistantById('inexistente')).toBeUndefined()
   })
 })

@@ -130,6 +130,16 @@ function parseAssistantContent(content: string): AssistantContentBlock[] {
   return blocks
 }
 
+const URL_PATTERN = /(https?:\/\/[^\s<>"')\]]+)/g
+
+function renderTextWithLinks(text: string) {
+  return text.split(URL_PATTERN).map((part, index) =>
+    index % 2 === 1
+      ? <a key={`${index}-${part}`} href={part} target="_blank" rel="noopener noreferrer">{part}</a>
+      : part,
+  )
+}
+
 function AssistantMessageContent({ content }: Readonly<{ content: string }>) {
   const blocks = parseAssistantContent(content)
 
@@ -141,7 +151,7 @@ function AssistantMessageContent({ content }: Readonly<{ content: string }>) {
     <>
       {blocks.map((block, blockIndex) => {
         if (block.type === 'text') {
-          return <p key={`text-${blockIndex}`}>{block.content}</p>
+          return <p key={`text-${blockIndex}`}>{renderTextWithLinks(block.content)}</p>
         }
 
         return (

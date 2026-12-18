@@ -36,7 +36,7 @@ test('all public routes render from the static export', async ({ page }) => {
   const routes = [
     '/', '/noticias/', '/aplicacoes/', '/aplicacoes/visualizar/?id=1',
     '/quem-somos/', '/parceiros/', '/contato/',
-    '/assistentes/', '/assistentes/aurya-sus/', '/assistentes/aurya-pos-graduacao/', '/assistentes/aurya-iesb/', '/assistentes/athena-professores/', '/assistentes/athena-alunos/', '/assistentes/athena-educacional/', '/assistentes/iara-sus/',
+    '/assistentes/', '/assistentes/aurya-sus/', '/assistentes/aurya-pos-graduacao/', '/assistentes/aurya-iesb/', '/assistentes/athena-professores/', '/assistentes/athena-alunos/', '/assistentes/athena-viajante/', '/assistentes/athena-educacional/', '/assistentes/iara-sus/',
   ]
   for (const route of routes) {
     const response = await page.goto(route)
@@ -157,6 +157,7 @@ test('each embedded experience exposes a descriptive browser title', async ({ pa
     ['/assistentes/aurya-iesb/', 'Athena IESB — DATA IESB'],
     ['/assistentes/athena-professores/', 'Athena Professores — DATA IESB'],
     ['/assistentes/athena-alunos/', 'Athena Alunos — DATA IESB'],
+    ['/assistentes/athena-viajante/', 'Athena Saúde do Viajante — DATA IESB'],
     ['/assistentes/athena-educacional/', 'Athena Educacional — DATA IESB'],
     ['/assistentes/iara-sus/', 'Athena SUS — DATA IESB'],
     ['/paineis/sus-aih/', 'Internações hospitalares (AIH) — DATA IESB'],
@@ -420,6 +421,13 @@ test('the Athena hub lists assistants and opens the selected native chat', async
     '/assistentes/athena-alunos/',
   )
 
+  const viajanteCard = page.locator('.application-card').filter({ hasText: 'Athena Saúde do Viajante' })
+  await expect(viajanteCard).toContainText('Saúde do Viajante')
+  await expect(viajanteCard.getByRole('link', { name: 'Conversar' })).toHaveAttribute(
+    'href',
+    '/assistentes/athena-viajante/',
+  )
+
   await iesbCard.getByRole('link', { name: 'Conversar' }).click()
   await expect(page).toHaveURL(/\/assistentes\/aurya-iesb\/$/)
   await expect(page.getByRole('heading', { name: /ATHENA IESB/ })).toBeVisible()
@@ -444,6 +452,13 @@ test('the Athena Professores and Athena Alunos chats open in fixed mode', async 
 
   await expect(page.getByRole('heading', { name: /ATHENA ALUNOS/ })).toBeVisible()
   await expect(page.getByRole('button', { name: /Quero entender o que é inteligência artificial/ })).toBeVisible()
+})
+
+test('the Athena Saúde do Viajante chat opens with its suggestions', async ({ page }) => {
+  await page.goto('/assistentes/athena-viajante/')
+
+  await expect(page.getByRole('heading', { name: /ATHENA SAÚDE DO VIAJANTE/ })).toBeVisible()
+  await expect(page.getByRole('button', { name: /Quais vacinas preciso tomar antes de viajar/ })).toBeVisible()
 })
 
 test('the native Athena SUS chat renders and answers locally', async ({ page }, testInfo) => {

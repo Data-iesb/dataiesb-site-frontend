@@ -138,6 +138,21 @@ export const assistants: readonly AssistantDefinition[] = [
       },
     ],
   },
+  {
+    id: 'athena-viajante',
+    title: 'Athena Saúde do Viajante',
+    eyebrow: 'Saúde do Viajante',
+    description:
+      'Orienta sobre cuidados de saúde antes, durante e depois de viagens, com base nas orientações oficiais do Ministério da Saúde.',
+    suggestions: [
+      'Quais vacinas preciso tomar antes de viajar?',
+      'O que fazer se passar mal durante a viagem?',
+      'Onde encontro um Centro de Apoio à Saúde do Viajante?',
+      'O que é o CDAM e como emitir?',
+      'Quais cuidados uma gestante deve ter ao viajar?',
+    ],
+    agent: 'viajante',
+  },
 ]
 
 export function getAssistantById(id: string) {
