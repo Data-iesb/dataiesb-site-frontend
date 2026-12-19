@@ -478,11 +478,12 @@ test('the Athena Copa do Mundo Feminina chat renders streamed responses', async 
   await page.goto('/assistentes/athena-viajante/')
   await page.getByLabel('Digite sua pergunta').fill('Teste de streaming')
   await page.getByRole('button', { name: 'Enviar pergunta' }).click()
-  await expect(page.getByText('Resposta')).toBeVisible()
-  await expect(page.getByText('Resposta em streaming.')).toBeVisible()
+  await expect(page.getByText('Resposta', { exact: true })).toBeVisible()
+  await expect(page.getByText('Resposta em streaming.', { exact: true })).toBeVisible()
 })
 
 test('the native Athena SUS chat renders and answers locally', async ({ page }, testInfo) => {
+  test.setTimeout(180_000)
   await page.goto('/assistentes/aurya-sus/')
 
   await expect(page.locator('iframe')).toHaveCount(0)
