@@ -157,7 +157,7 @@ test('each embedded experience exposes a descriptive browser title', async ({ pa
     ['/assistentes/aurya-iesb/', 'Athena IESB — DATA IESB'],
     ['/assistentes/athena-professores/', 'Athena Professores — DATA IESB'],
     ['/assistentes/athena-alunos/', 'Athena Alunos — DATA IESB'],
-    ['/assistentes/athena-viajante/', 'Athena Saúde do Viajante — DATA IESB'],
+    ['/assistentes/athena-viajante/', 'Athena Copa do Mundo Feminina, cuidados com a saúde — DATA IESB'],
     ['/assistentes/athena-educacional/', 'Athena Educacional — DATA IESB'],
     ['/assistentes/iara-sus/', 'Athena SUS — DATA IESB'],
     ['/paineis/sus-aih/', 'Internações hospitalares (AIH) — DATA IESB'],
@@ -421,8 +421,8 @@ test('the Athena hub lists assistants and opens the selected native chat', async
     '/assistentes/athena-alunos/',
   )
 
-  const viajanteCard = page.locator('.application-card').filter({ hasText: 'Athena Saúde do Viajante' })
-  await expect(viajanteCard).toContainText('Saúde do Viajante')
+  const viajanteCard = page.locator('.application-card').filter({ hasText: 'Athena Copa do Mundo Feminina' })
+  await expect(viajanteCard).toContainText('Copa do Mundo Feminina')
   await expect(viajanteCard.getByRole('link', { name: 'Conversar' })).toHaveAttribute(
     'href',
     '/assistentes/athena-viajante/',
@@ -454,10 +454,10 @@ test('the Athena Professores and Athena Alunos chats open in fixed mode', async 
   await expect(page.getByRole('button', { name: /Quero entender o que é inteligência artificial/ })).toBeVisible()
 })
 
-test('the Athena Saúde do Viajante chat opens with its suggestions', async ({ page }) => {
+test('the Athena Copa do Mundo Feminina chat opens with its suggestions', async ({ page }) => {
   await page.goto('/assistentes/athena-viajante/')
 
-  await expect(page.getByRole('heading', { name: /ATHENA SAÚDE DO VIAJANTE/ })).toBeVisible()
+  await expect(page.getByRole('heading', { name: /ATHENA COPA DO MUNDO FEMININA, CUIDADOS COM A SAÚDE/ })).toBeVisible()
   await expect(page.getByRole('button', { name: /Quais vacinas preciso tomar antes de viajar/ })).toBeVisible()
 })
 

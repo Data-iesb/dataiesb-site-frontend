@@ -44,8 +44,8 @@ describe('assistants', () => {
       mode: 'aluno',
     })
     expect(assistants[5]).toMatchObject({
-      title: 'Athena Saúde do Viajante',
-      eyebrow: 'Saúde do Viajante',
+      title: 'Athena Copa do Mundo Feminina, cuidados com a saúde',
+      eyebrow: 'Copa do Mundo Feminina',
       agent: 'viajante',
     })
     expect(assistants[3].welcome).toContain('Athena Professores')
@@ -67,7 +67,7 @@ describe('assistants', () => {
     expect(getAssistantById('aurya-iesb')?.title).toBe('Athena IESB')
     expect(getAssistantById('athena-professores')?.title).toBe('Athena Professores')
     expect(getAssistantById('athena-alunos')?.title).toBe('Athena Alunos')
-    expect(getAssistantById('athena-viajante')?.title).toBe('Athena Saúde do Viajante')
+    expect(getAssistantById('athena-viajante')?.title).toBe('Athena Copa do Mundo Feminina, cuidados com a saúde')
     expect(getAssistantById('inexistente')).toBeUndefined()
   })
 })

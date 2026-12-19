@@ -140,10 +140,10 @@ export const assistants: readonly AssistantDefinition[] = [
   },
   {
     id: 'athena-viajante',
-    title: 'Athena Saúde do Viajante',
-    eyebrow: 'Saúde do Viajante',
+    title: 'Athena Copa do Mundo Feminina, cuidados com a saúde',
+    eyebrow: 'Copa do Mundo Feminina',
     description:
-      'Orienta sobre cuidados de saúde antes, durante e depois de viagens, com base nas orientações oficiais do Ministério da Saúde.',
+      'Orienta sobre cuidados com a saúde antes, durante e depois de viagens, com base nas orientações oficiais do Ministério da Saúde.',
     suggestions: [
       'Quais vacinas preciso tomar antes de viajar?',
       'O que fazer se passar mal durante a viagem?',

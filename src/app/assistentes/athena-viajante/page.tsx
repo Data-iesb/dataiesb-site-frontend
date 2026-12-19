@@ -5,8 +5,8 @@ import { getAssistantById } from '@/config/assistants'
 import { notFound } from 'next/navigation'
 
 export const metadata: Metadata = {
-  title: 'Athena Saúde do Viajante',
-  description: 'Ambiente da Athena Saúde do Viajante para consultar orientações oficiais de saúde do viajante.',
+  title: 'Athena Copa do Mundo Feminina, cuidados com a saúde',
+  description: 'Ambiente da Athena Copa do Mundo Feminina, cuidados com a saúde, para consultar orientações oficiais de saúde do viajante.',
 }
 
 export default function Page() {
