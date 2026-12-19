@@ -464,6 +464,24 @@ test('the Athena Copa do Mundo Feminina chat opens with its suggestions', async 
   }
 })
 
+test('the Athena Copa do Mundo Feminina chat renders streamed responses', async ({ page }) => {
+  await page.routeWebSocket(/\/ws\//, (socket) => {
+    socket.onMessage(() => {
+      socket.send(JSON.stringify({ type: 'delta', text: 'Resposta ' }))
+      setTimeout(() => {
+        socket.send(JSON.stringify({ type: 'delta', text: 'em streaming.' }))
+        socket.send(JSON.stringify({ type: 'done', answer: 'Resposta em streaming.' }))
+      }, 80)
+    })
+  })
+
+  await page.goto('/assistentes/athena-viajante/')
+  await page.getByLabel('Digite sua pergunta').fill('Teste de streaming')
+  await page.getByRole('button', { name: 'Enviar pergunta' }).click()
+  await expect(page.getByText('Resposta')).toBeVisible()
+  await expect(page.getByText('Resposta em streaming.')).toBeVisible()
+})
+
 test('the native Athena SUS chat renders and answers locally', async ({ page }, testInfo) => {
   await page.goto('/assistentes/aurya-sus/')
 

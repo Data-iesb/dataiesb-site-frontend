@@ -186,6 +186,8 @@ type WsResponse = Readonly<{
   error?: string
   message_id?: string
   query?: string
+  type?: string
+  text?: string
 }>
 
 const RESPONSE_TIMEOUT_MS = 120_000
@@ -208,6 +210,7 @@ export function AuryaChat({ assistant, onChangeMode, modeLabel }: Readonly<{
   const [messages, setMessages] = useState<ChatMessage[]>(() => [welcome(assistant)])
   const [input, setInput] = useState('')
   const [isProcessing, setIsProcessing] = useState(false)
+  const [streamingText, setStreamingText] = useState('')
   const [isTranscribing, setIsTranscribing] = useState(false)
   const [speakingIndex, setSpeakingIndex] = useState<number | null>(null)
   const [isSynthesizing, setIsSynthesizing] = useState(false)
@@ -223,6 +226,7 @@ export function AuryaChat({ assistant, onChangeMode, modeLabel }: Readonly<{
   const pendingRef = useRef<{
     resolve: (response: WsResponse) => void
     timer: number
+    onDelta?: (delta: string) => void
   } | null>(null)
 
   const { isRecording, formattedTime, startRecording, stopRecording } =
@@ -234,7 +238,7 @@ export function AuryaChat({ assistant, onChangeMode, modeLabel }: Readonly<{
 
   useEffect(() => {
     streamRef.current?.scrollTo({ top: streamRef.current.scrollHeight })
-  }, [messages, isProcessing])
+  }, [messages, isProcessing, streamingText])
 
   const stopAudio = useCallback(() => {
     if (audioRef.current) {
@@ -281,6 +285,10 @@ export function AuryaChat({ assistant, onChangeMode, modeLabel }: Readonly<{
         data = { error: 'Resposta inválida do backend' }
       }
       if (!pendingRef.current) return
+      if (data.type === 'delta' && typeof data.text === 'string') {
+        pendingRef.current.onDelta?.(data.text)
+        return
+      }
       const { resolve, timer } = pendingRef.current
       pendingRef.current = null
       window.clearTimeout(timer)
@@ -303,7 +311,7 @@ export function AuryaChat({ assistant, onChangeMode, modeLabel }: Readonly<{
     return socket
   }, [assistant.agent, assistant.mode])
 
-  const request = useCallback(async (question: string): Promise<WsResponse> => {
+  const request = useCallback(async (question: string, onDelta?: (delta: string) => void): Promise<WsResponse> => {
     const socket = await ensureSocket()
     const messageId = `${Date.now()}-${Math.random().toString(36).slice(2, 8)}`
 
@@ -314,7 +322,7 @@ export function AuryaChat({ assistant, onChangeMode, modeLabel }: Readonly<{
           resolve({ error: 'Tempo esgotado. Tente reformular a pergunta.' })
         }
       }, RESPONSE_TIMEOUT_MS)
-      pendingRef.current = { resolve, timer }
+      pendingRef.current = { resolve, timer, onDelta }
       socket.send(JSON.stringify({ input_string: question, message_id: messageId }))
     })
   }, [ensureSocket])
@@ -325,8 +333,12 @@ export function AuryaChat({ assistant, onChangeMode, modeLabel }: Readonly<{
     setMessages((current) => [...current, { role: 'user', content: question }])
     setInput('')
     setIsProcessing(true)
+    setStreamingText('')
     try {
-      const response = await request(question)
+      const response = await request(question, (delta) => {
+        setStreamingText((current) => current + delta)
+      })
+      setStreamingText('')
       setMessages((current) => [...current, {
         role: 'assistant',
         content: response.error
@@ -334,6 +346,7 @@ export function AuryaChat({ assistant, onChangeMode, modeLabel }: Readonly<{
           : (response.answer ?? 'Sem resposta do servidor.'),
       }])
     } catch (error) {
+      setStreamingText('')
       const message = error instanceof Error ? error.message : 'Erro desconhecido'
       setConnectionError(message)
       setMessages((current) => [...current, {
@@ -426,6 +439,7 @@ export function AuryaChat({ assistant, onChangeMode, modeLabel }: Readonly<{
     setConnectionError('')
     setMessages([welcome(assistant)])
     setInput('')
+    setStreamingText('')
     setIsProcessing(false)
   }
 
@@ -577,7 +591,16 @@ export function AuryaChat({ assistant, onChangeMode, modeLabel }: Readonly<{
             </article>
           ))}
 
-          {isProcessing && (
+          {streamingText && (
+            <article className="aurya-chat-message message-assistant" aria-label="Athena respondendo">
+              <span className="aurya-message-avatar" aria-hidden="true"><Bot size={18} strokeWidth={1.6} /></span>
+              <div className="aurya-message-bubble">
+                <AssistantMessageContent content={streamingText} />
+              </div>
+            </article>
+          )}
+
+          {isProcessing && !streamingText && (
             <article className="aurya-chat-typing" aria-label="Athena está digitando">
               <span className="aurya-message-avatar" aria-hidden="true"><Bot size={18} strokeWidth={1.6} /></span>
               <span className="aurya-typing-dots"><i /><i /><i /></span>
