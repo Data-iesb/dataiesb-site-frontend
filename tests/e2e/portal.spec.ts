@@ -454,11 +454,14 @@ test('the Athena Professores and Athena Alunos chats open in fixed mode', async 
   await expect(page.getByRole('button', { name: /Quero entender o que é inteligência artificial/ })).toBeVisible()
 })
 
-test('the Athena Copa do Mundo Feminina chat opens with its suggestions', async ({ page }) => {
+test('the Athena Copa do Mundo Feminina chat opens with its suggestions', async ({ page }, testInfo) => {
   await page.goto('/assistentes/athena-viajante/')
 
   await expect(page.getByRole('heading', { name: /ATHENA COPA DO MUNDO FEMININA, CUIDADOS COM A SAÚDE/ })).toBeVisible()
   await expect(page.getByRole('button', { name: /Quais vacinas preciso tomar antes de viajar/ })).toBeVisible()
+  if (testInfo.project.name === 'desktop') {
+    await expect(page.getByText('Fonte dos dados: Ministério da Saúde — Saúde do Viajante.')).toBeVisible()
+  }
 })
 
 test('the native Athena SUS chat renders and answers locally', async ({ page }, testInfo) => {

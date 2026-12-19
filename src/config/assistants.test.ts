@@ -47,6 +47,7 @@ describe('assistants', () => {
       title: 'Athena Copa do Mundo Feminina, cuidados com a saúde',
       eyebrow: 'Copa do Mundo Feminina',
       agent: 'viajante',
+      dataSource: ['Fonte dos dados: Ministério da Saúde — Saúde do Viajante.'],
     })
     expect(assistants[3].welcome).toContain('Athena Professores')
     expect(assistants[4].welcome).toContain('Athena Alunos')

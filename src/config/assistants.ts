@@ -151,6 +151,7 @@ export const assistants: readonly AssistantDefinition[] = [
       'O que é o CDAM e como emitir?',
       'Quais cuidados uma gestante deve ter ao viajar?',
     ],
+    dataSource: ['Fonte dos dados: Ministério da Saúde — Saúde do Viajante.'],
     agent: 'viajante',
   },
 ]
