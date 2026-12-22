@@ -143,7 +143,7 @@ export const assistants: readonly AssistantDefinition[] = [
     title: 'Athena Copa do Mundo Feminina, cuidados com a saúde',
     eyebrow: 'Copa do Mundo Feminina',
     description:
-      'Orienta sobre cuidados com a saúde antes, durante e depois de viagens, com base nas orientações oficiais do Ministério da Saúde.',
+      'Orienta sobre cuidados com a saúde antes, durante e depois de viagens, com base nas orientações oficiais do Ministério da Saúde. Responds in all languages.',
     suggestions: [
       'Quais vacinas preciso tomar antes de viajar?',
       'O que fazer se passar mal durante a viagem?',

@@ -6,7 +6,7 @@ import { notFound } from 'next/navigation'
 
 export const metadata: Metadata = {
   title: 'Athena Copa do Mundo Feminina, cuidados com a saúde',
-  description: 'Ambiente da Athena Copa do Mundo Feminina, cuidados com a saúde, para consultar orientações oficiais de saúde do viajante.',
+  description: 'Ambiente da Athena Copa do Mundo Feminina, cuidados com a saúde, para consultar orientações oficiais de saúde do viajante. Responds in all languages.',
 }
 
 export default function Page() {

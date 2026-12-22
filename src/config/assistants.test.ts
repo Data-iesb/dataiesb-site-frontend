@@ -49,6 +49,7 @@ describe('assistants', () => {
       agent: 'viajante',
       dataSource: ['Fonte dos dados: Ministério da Saúde — Saúde do Viajante.'],
     })
+    expect(assistants[5].description).toContain('Responds in all languages.')
     expect(assistants[3].welcome).toContain('Athena Professores')
     expect(assistants[4].welcome).toContain('Athena Alunos')
     expect(assistants[3].materials?.map((material) => material.href)).toEqual([
